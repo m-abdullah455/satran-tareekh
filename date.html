@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: black;
+        }
+        marquee, h1, h2{
+       border: 1px solid black;
+       font-size: 25px;
+       padding: 10px;
+       box-shadow: 0px 0px 20px 5px yellowgreen;
+       background-color: black;
+       color: yellowgreen;
+       margin-top: 20px;
+
+        }
+    </style>
+</head>
+<body>
+    <marquee behavior="" direction="" id="udate"></marquee>
+<h1 id="utime"></h1>
+<h2 id="uutime"></h2>
+<script>
+        function datetime(){
+       let now = new Date()
+        let date=now.toLocaleDateString()
+        let time=now.toLocaleTimeString()
+
+
+       document.getElementById("udate").innerHTML=date
+       document.getElementById("utime").innerHTML=time
+       document.getElementById("uutime").innerHTML=time
+         }
+        datetime()
+        setInterval(datetime , 1000)
+
+
+
+
+    </script>
+</body>
+</html>

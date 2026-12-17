@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .error{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+   <h1>Registration Form</h1>
+   <input type="text" placeholder="enter your name" id="name">
+   <div id="nameerror" class="error" ></div><br> 
+
+     <input type="email" placeholder="enter your email" id="email" required>
+   <div id="emailerror" class="error" ></div><br>
+
+   <button onclick="reg()">Submit</button>
+
+<script>
+function reg(){
+    let username= document.getElementById("name").value
+    let useremail= document.getElementById("email").value
+
+    let regexname=/^[a-zA-Z0-9_]{3,10}$/;
+    let regexemail=/^[a-zA-Z0-9]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/
+
+
+    document.getElementById("nameerror").innerHTML=""
+    document.getElementById("emailerror").innerHTML=""
+
+let active=true
+
+    if(!regexname.test(username)){
+        document.getElementById("nameerror").innerHTML="minimum 3 maximum 10 characters allowed"
+        active=false
+    }
+     if(!regexemail.test(useremail)){
+        document.getElementById("emailerror").innerHTML="invalid email(eg: ali@gmail.com)"
+       active=false
+    }
+    if(active){
+        alert("submit successfully")
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>
